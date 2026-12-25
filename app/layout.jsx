@@ -4,6 +4,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ScrollProgress from '@/components/ScrollProgress';
 import { getSite } from '@/lib/content';
+import { siteUrl } from '@/lib/site-url';
 
 const sans = Manrope({
   subsets: ['latin'],
@@ -20,7 +21,8 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com'),
+  metadataBase: new URL(siteUrl()),
+  alternates: { canonical: siteUrl() },
   title: {
     default: 'Ramprakash Rabindran — Cyber Threat Intelligence Analyst',
     template: '%s — Ramprakash Rabindran',
@@ -28,6 +30,7 @@ export const metadata = {
   description:
     'Cyber threat intelligence analyst in Kuala Lumpur. Vulnerability and threat actor tracking for enterprises across Asia-Pacific, written up as advisories security teams can act on.',
   openGraph: {
+    url: siteUrl(),
     title: 'Ramprakash Rabindran — Cyber Threat Intelligence Analyst',
     description:
       'Vulnerability and threat actor tracking for enterprises across Asia-Pacific, written up as advisories security teams can act on.',

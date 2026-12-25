@@ -5,12 +5,13 @@ import SplitWords from '@/components/SplitWords';
 import TiltCard from '@/components/TiltCard';
 import { Stagger, StaggerItem } from '@/components/Stagger';
 import { getAbout, getSite } from '@/lib/content';
+import { pageMetadata } from '@/lib/site-url';
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: '/about',
   title: 'About',
-  description:
-    'School and university, the work since, and the things outside it. Card by card, all of it editable.',
-};
+  description: 'School and university, the work since, and the things outside it. Card by card, all of it editable.',
+});
 
 export default function AboutPage() {
   const site = getSite();

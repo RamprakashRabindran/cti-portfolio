@@ -1,10 +1,12 @@
 import ProjectExplorer from '@/components/ProjectExplorer';
 import { getProjects } from '@/lib/content';
+import { pageMetadata } from '@/lib/site-url';
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: '/projects',
   title: 'Projects',
   description: 'Advisory automation, IOC packaging, client advisory validation and the daily briefs behind them.',
-};
+});
 
 export default function ProjectsPage() {
   const projects = getProjects();

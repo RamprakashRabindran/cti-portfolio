@@ -98,9 +98,9 @@ gallery field; they show on the project page.
      `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`,
      `SITE_URL=https://YOUR-PROJECT.vercel.app`, `NEXT_PUBLIC_SITE_URL=https://YOUR-PROJECT.vercel.app`
    - Redeploy (Deployments → ⋯ → Redeploy).
-6. **Point the CMS at your repo:** edit `public/admin/config.yml` and replace
-   `your-github-username/cti-portfolio` under `repo`, plus the two `your-project.vercel.app`
-   URLs under `base_url` and `site_url`. Commit and push; Vercel redeploys.
+6. **Point the CMS at your repo:** already done. `public/admin/config.yml` holds
+   `RamprakashRabindran/cti-portfolio` and the live address. The site URL is also the built-in
+   default in `lib/site-url.js`, so no environment variables are needed for the public site.
 7. **Log in:** open `https://YOUR-PROJECT.vercel.app/admin`, sign in with GitHub, edit, publish.
    Each publish is a commit, so Vercel rebuilds in about a minute.
 

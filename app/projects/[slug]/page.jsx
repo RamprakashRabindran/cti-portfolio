@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/site-url';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import MediaFrame from '@/components/MediaFrame';
@@ -11,7 +12,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  return pageMetadata({
+    path: `/projects/${slug}`,
+    title: project.title,
+    description: project.summary,
+  });
 }
 
 export default async function ProjectPage({ params }) {

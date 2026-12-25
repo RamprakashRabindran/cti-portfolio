@@ -4,12 +4,14 @@ import SkillTile from '@/components/SkillTile';
 import SplitWords from '@/components/SplitWords';
 import { Stagger, StaggerItem } from '@/components/Stagger';
 import { getCertifications, getSkills } from '@/lib/content';
+import { pageMetadata } from '@/lib/site-url';
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: '/skills',
   title: 'Skills',
   description:
     'Threat intelligence practice, vulnerability and exposure work, the platforms and tooling behind it, and the certifications on file.',
-};
+});
 
 export default function SkillsPage() {
   const groups = getSkills();

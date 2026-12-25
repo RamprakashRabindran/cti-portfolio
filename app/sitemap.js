@@ -1,6 +1,7 @@
 import { getPosts, getProjectSlugs } from '@/lib/content';
+import { siteUrl } from '@/lib/site-url';
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com';
+const base = siteUrl();
 
 export default function sitemap() {
   const pages = ['', '/projects', '/skills', '/blog', '/travel'].map((path) => ({

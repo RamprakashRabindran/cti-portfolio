@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import ShareRow from '@/components/ShareRow';
 import SplitWords from '@/components/SplitWords';
 import { formatDate, getPost, getPosts, getSite } from '@/lib/content';
+import { siteUrl, pageMetadata } from '@/lib/site-url';
 
 export function generateStaticParams() {
   return getPosts().map((post) => ({ slug: post.slug }));
@@ -12,7 +13,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return { title: post.title, description: post.summary };
+  return pageMetadata({
+    path: `/blog/${slug}`,
+    title: post.title,
+    description: post.summary,
+    type: 'article',
+  });
 }
 
 const DETAIL_ROWS = [
@@ -36,7 +42,7 @@ export default async function PostPage({ params }) {
   if (!post) notFound();
 
   const site = getSite();
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com').replace(/\/$/, '');
+  const base = siteUrl();
   const postUrl = `${base}/blog/${slug}`;
   const byline = post.byline || `By ${site.name}, ${site.role}`;
 

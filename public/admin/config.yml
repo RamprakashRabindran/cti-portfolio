@@ -1,9 +1,8 @@
 # Decap CMS configuration.
 #
-# Before the CMS works on your deployed site, replace:
-#   - repo:      your GitHub username and repository name
-#   - base_url:  https://YOUR-PROJECT.vercel.app/api   (the free Vercel subdomain)
-#   - site_url:  https://YOUR-PROJECT.vercel.app
+# Deployed address: https://cti-portfolio-six.vercel.app
+# The repo and both URLs below are set for the live site. The only thing the CMS login
+# still needs is the GitHub OAuth app and its two environment variables (see DEPLOY.md).
 #
 # Local editing: run `npx decap-server` in one terminal and `npm run dev` in another,
 # then open http://localhost:3000/admin. local_backend writes straight to these files.
@@ -12,14 +11,14 @@ local_backend: true
 
 backend:
   name: github
-  repo: your-github-username/cti-portfolio
+  repo: RamprakashRabindran/cti-portfolio
   branch: main
-  base_url: https://your-project.vercel.app/api
+  base_url: https://cti-portfolio-six.vercel.app/api
 
 publish_mode: simple
 media_folder: public/uploads
 public_folder: /uploads
-site_url: https://your-project.vercel.app
+site_url: https://cti-portfolio-six.vercel.app
 
 collections:
   - name: projects

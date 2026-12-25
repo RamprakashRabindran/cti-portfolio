@@ -1,12 +1,14 @@
 import PostList from '@/components/PostList';
 import SplitWords from '@/components/SplitWords';
 import { getPosts } from '@/lib/content';
+import { pageMetadata } from '@/lib/site-url';
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: '/blog',
   title: 'Newsletter',
   description:
     'Vulnerability advisories (VIA), threat and actor advisories (TIA) and vulnerability assessments, written for enterprise clients.',
-};
+});
 
 export default function NewsletterPage() {
   const posts = getPosts();

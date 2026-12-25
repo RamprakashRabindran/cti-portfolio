@@ -5,11 +5,13 @@ import SplitWords from '@/components/SplitWords';
 import TiltCard from '@/components/TiltCard';
 import TravelDeck from '@/components/TravelDeck';
 import { getTravel } from '@/lib/content';
+import { pageMetadata } from '@/lib/site-url';
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: '/travel',
   title: 'Travel and inspiration',
   description: 'Places I have been and documented, and the films and ideas I keep coming back to.',
-};
+});
 
 export default function TravelPage() {
   const { intro, introNote, trips, inspiration } = getTravel();

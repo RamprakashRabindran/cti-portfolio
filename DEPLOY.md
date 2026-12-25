@@ -1,7 +1,17 @@
 # Deploy checklist
 
-Everything is built and committed. This file is the whole publish path, in order.
-Nothing here costs money, and nothing here needs a bought domain.
+Live at **https://cti-portfolio-six.vercel.app**, deployed from
+`RamprakashRabindran/cti-portfolio` on `main`. Every push to `main` redeploys.
+
+That address is the built-in default in `lib/site-url.js`, so canonical links, open graph,
+`sitemap.xml` and `robots.txt` are all correct with **no environment variables set**. The CMS
+config in `public/admin/config.yml` already points at the repo and the live address too.
+
+What is left is optional: the CMS login (step 7 below), which needs a GitHub OAuth app. The
+public site needs nothing.
+
+The sections below are kept as the record of how it was set up, and as the path for a rebuild
+or a move to a different address.
 
 ## What it needs from you
 
