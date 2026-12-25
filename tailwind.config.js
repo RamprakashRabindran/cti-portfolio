@@ -9,6 +9,7 @@ module.exports = {
     extend: {
       colors: {
         ink: '#111111',
+        paper: '#FAF6EE',
         muted: 'rgba(17, 17, 17, 0.6)',
         accent: '#FF4A1C',
         live: '#0F8A4C',

@@ -2,12 +2,12 @@
 # CMS under "About". Add or remove cards freely; the page follows the list.
 # Picture slots are deliberately empty: add one image per card when you have it.
 
-intro: >-
-  Seven months into threat intelligence, and counting, after starting on a SOC
-  service desk. Before that, a year as a security engineer and three months as a
-  UX design intern, so a year and three months of work all told. The short version
-  of the work: decide which vulnerabilities actually matter to the organisations I
-  look after, then write the version that helps someone patch before the weekend.
+intro: |-
+  Seven months into threat intelligence, and counting. Before that, a year as a security engineer and three months as a UX design intern.
+
+  I am not going to give you a whole Shakespeare about loving cybersecurity, but I do. It started when I was young and it has not let go since. I like learning from people who do this properly, because every one of those conversations makes me sharper.
+
+  The short version of the work: decide which vulnerabilities actually matter to the organisations I look after, then write the version that helps someone patch before the weekend.
 
 groups:
   - title: High school

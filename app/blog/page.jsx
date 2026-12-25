@@ -33,7 +33,7 @@ export default function NewsletterPage() {
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
           Vulnerability advisories (VIA), threat and actor advisories (TIA), and vulnerability assessments of a client
-          estate. Filter by type below.
+          estate. Filter by type below. Samples are labelled, because finding out later is worse.
         </p>
       </header>
 

@@ -28,7 +28,15 @@ export default function AboutPage() {
             <SplitWords text="The longer version, in cards." />
           </h1>
           {about.intro ? (
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted">{about.intro}</p>
+            <div className="mt-6 max-w-xl space-y-4">
+              {String(about.intro)
+                .split(/\n\s*\n/)
+                .map((paragraph) => (
+                  <p key={paragraph} className="text-[15px] leading-relaxed text-muted">
+                    {paragraph}
+                  </p>
+                ))}
+            </div>
           ) : null}
         </div>
 

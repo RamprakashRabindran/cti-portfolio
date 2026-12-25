@@ -43,7 +43,7 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body className="min-h-screen bg-white font-sans text-ink antialiased">
+      <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         <ScrollProgress />
         <Nav name={site.logo || site.name} />
         <div className="relative">

@@ -163,7 +163,7 @@ collections:
         label: About cards
         file: content/about.yml
         fields:
-          - { name: intro, label: Intro paragraph, widget: text }
+          - { name: intro, label: Intro paragraphs, widget: text, hint: "Separate paragraphs with a blank line." }
           - name: groups
             label: Card groups
             widget: list

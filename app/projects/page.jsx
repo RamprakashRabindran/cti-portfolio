@@ -22,7 +22,7 @@ export default function ProjectsPage() {
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
           Advisory pipelines, IOC packaging, client validation, and the daily briefs that feed them. Each entry is a
-          short account of the problem, what I built, and what changed.
+          short account of the problem, what I built, and what changed. No screenshots of dashboards I did not build.
         </p>
       </header>
 

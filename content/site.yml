@@ -9,7 +9,7 @@ rotating:
   - exploited vulnerabilities
   - threat actors
   - client advisories
-availability: Available for CTI roles abroad
+availability: Available for CTI roles in Europe, Australia and Singapore
 intro_lead: "Hi you all, welcome to my portfolio page."
 intro_body: >-
   I am not going to give you a whole Shakespeare about being a big cybersecurity
@@ -21,7 +21,7 @@ statement: >-
   the region, and turn them into advisories security teams can act on the same day.
 about:
   - "I spend my days deciding which of the thousands of new vulnerabilities actually matter to the organisations I look after, then writing the short version that helps someone patch before the weekend."
-  - "Seven months into threat intelligence, and counting, after starting on a SOC service desk. I write VIA and TIA advisories for enterprise clients, keep the coverage honest, and I am building the hands-on side: exposure validation in an isolated lab, so an advisory can say more than 'patch it'."
+  - "Seven months into threat intelligence, and counting. I write VIA and TIA advisories for enterprise clients, keep the coverage honest, and I am building the hands-on side: exposure validation in an isolated lab, so an advisory can say more than 'patch it'."
 facts:
   - label: Based in
     value: Kuala Lumpur, Malaysia (GMT+8)
@@ -30,7 +30,7 @@ facts:
   - label: Daily
     value: VIA / TIA advisories
   - label: Open to
-    value: London and Singapore
+    value: Europe, Australia and Singapore
 portrait: /images/portrait.jpg
 portrait_caption: Kuala Lumpur, 2026
 email: ram@example.com

@@ -31,8 +31,12 @@ export default function HomePage() {
             </Link>
           }
         >
-          selected work
+          my contribution
         </SectionLabel>
+
+        <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-muted">
+          Three of the six. Each entry says what the problem was, what I built, and whether it worked.
+        </p>
 
         <Stagger gap={0.09}>
           {projects.map((project) => (
@@ -116,7 +120,7 @@ export default function HomePage() {
           <div className="border-t border-ink/[0.08] pt-12">
             <p className="label">contact</p>
             <h2 className="mt-6 max-w-3xl text-[clamp(1.75rem,3.8vw,2.9rem)] font-medium leading-[1.1] tracking-[-0.035em]">
-              Hiring for threat intelligence in London or Singapore? Let&apos;s talk.
+              Hiring for threat intelligence in Europe, Australia or Singapore? Let&apos;s talk.
             </h2>
             <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4">
               <a

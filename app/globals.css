@@ -13,7 +13,7 @@
   }
 
   body {
-    @apply bg-white text-ink;
+    @apply bg-paper text-ink;
     text-rendering: optimizeLegibility;
   }
 

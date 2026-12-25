@@ -16,7 +16,7 @@ export default function Nav({ name }) {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/[0.08] bg-white/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-ink/[0.08] bg-paper/85 backdrop-blur-xl">
       <div className="mx-auto flex h-[64px] w-full max-w-content items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-8">
         <Link href="/" className="group flex items-baseline gap-2">
           <span className="text-[17px] font-medium tracking-[-0.02em]">{name}</span>
