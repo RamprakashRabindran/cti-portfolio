@@ -12,10 +12,8 @@ rotating:
 availability: Available for CTI roles in Europe, Australia and Singapore
 intro_lead: "Hi you all, welcome to my portfolio page."
 intro_body: >-
-  I am not going to give you a whole Shakespeare about being a big cybersecurity
-  enthusiast and yadah yadah. I read vulnerability reports for a living, I lose
-  arguments with patch windows, and I write the short version so somebody can
-  actually fix things before Friday.
+  I could write three paragraphs about my passion for cybersecurity, but let's be honest, nobody's reading all that. I investigate vulnerabilities, monitor threat actors who clearly have too much free time, and write security advisories that hopefully get read before something catches fire. Basically, I read the scary stuff so you don't have to.
+
 statement: >-
   I track the vulnerabilities and threat actors that matter to enterprises across
   the region, and turn them into advisories security teams can act on the same day.
