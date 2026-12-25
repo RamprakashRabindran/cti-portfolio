@@ -1,0 +1,86 @@
+# About page content. Every group, card, line and image below is editable in the
+# CMS under "About". Add or remove cards freely; the page follows the list.
+# Picture slots are deliberately empty: add one image per card when you have it.
+
+intro: >-
+  Seven months into threat intelligence, and counting, after starting on a SOC
+  service desk. Before that, a year as a security engineer and three months as a
+  UX design intern, so a year and three months of work all told. The short version
+  of the work: decide which vulnerabilities actually matter to the organisations I
+  look after, then write the version that helps someone patch before the weekend.
+
+groups:
+  - title: High school
+    kicker: before Curtin
+    note: The school years, in the certificates I still have.
+    items:
+      - title: MSSM football, fourth in Malaysia
+        line: Fourth place at the national schools football championship in Bukit Jelil, 12 to 18 September 2018. Sijil Kecemerlangan from Majlis Sukan Sekolah Malaysia.
+        image: ""
+        placeholder: false
+
+  - title: University
+    kicker: the Curtin years
+    note: Foundation year through to the degree, in the order the letters arrived.
+    items:
+      - title: B.Tech, Networking and Computer Systems
+        line: Double major at Curtin University, July 2021 to November 2025. CGPA 3.80 out of 4.00.
+        image: ""
+        placeholder: false
+      - title: Foundation Studies, Engineering and Science
+        line: Curtin University Malaysia, August 2020 to June 2021. Certificate dated 23 April 2021, number 12669.
+        image: ""
+        placeholder: false
+      - title: Letter of Commendation, Semester 1 2021
+        line: From the Faculty of Engineering and Science for results in the foundation year, dated 18 June 2021.
+        image: ""
+        placeholder: false
+      - title: Dean's List, Semester 1 2024
+        line: Best overall grade in CMPE1000 Hardware Fundamentals. Letter dated 5 August 2024.
+        image: ""
+        placeholder: false
+      - title: Dean's List, Semester 1 2025
+        line: Best overall grade in ELEN2002 Transmission and Interface Design. Letter dated 12 August 2025.
+        image: ""
+        placeholder: false
+      - title: Dean's List, Semester 2 2025
+        line: Two subjects in one semester, CMPE3001 Embedded Systems Engineering and CMPE3004 Network Engineering. Letter dated 2 February 2026.
+        image: ""
+        placeholder: false
+      - title: Letter of Commendation, Semester 1 2025
+        line: From the Faculty of Engineering and Science, dated 11 August 2025.
+        image: ""
+        placeholder: false
+      - title: Presenter, KUUB Postgraduate Colloquium 2024
+        line: Presented my final year project at the 1st Konsortium Universiti Universitas Borneo postgraduate colloquium in Miri, 3 to 5 December 2024.
+        image: ""
+        placeholder: false
+      - title: CurtinExtra, 2023
+        line: Curtin Malaysia START Mentor in 2022 and 2023, plus the After Hours Project in 2022. eRecord issued 21 June 2024.
+        image: ""
+        placeholder: false
+      - title: President of Curtin Mentors, 2023
+        line: Led the Curtin Mentors programme in 2023, alongside mentoring in 2022 and 2023.
+        image: ""
+        placeholder: false
+
+  - title: Interests and hobbies
+    kicker: outside the terminal
+    note: The parts that have nothing to do with advisories.
+    items:
+      - title: Sarawak State Futsal Champion, 2025
+        line: Won the Sarawak state futsal title with the MAHASISWA side in 2025.
+        image: ""
+        placeholder: false
+      - title: Curtin's Athlete of the Year, 2022
+        line: Named Curtin's Athlete of the Year for 2022.
+        image: ""
+        placeholder: false
+      - title: Flying over the Himalayas
+        line: A flight with Avia Club Nepal among the 8000-metre peaks, 14 November 2017.
+        image: ""
+        placeholder: false
+      - title: Curtin Futsal Club, logistics committee
+        line: Ran logistics for the club through Semester 2, 2022. Certificate of appreciation from the club.
+        image: ""
+        placeholder: false

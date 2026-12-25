@@ -1,0 +1,40 @@
+name: Ramprakash Rabindran
+logo: .ramprakash
+role: Cyber Threat Intelligence Analyst
+location: Kuala Lumpur, Malaysia
+greeting: "Hey, I'm Ramprakash"
+headline_prefix: A threat intelligence analyst focused on
+rotating:
+  - Asia-Pacific
+  - exploited vulnerabilities
+  - threat actors
+  - client advisories
+availability: Available for CTI roles abroad
+intro_lead: "Hi you all, welcome to my portfolio page."
+intro_body: >-
+  I am not going to give you a whole Shakespeare about being a big cybersecurity
+  enthusiast and yadah yadah. I read vulnerability reports for a living, I lose
+  arguments with patch windows, and I write the short version so somebody can
+  actually fix things before Friday.
+statement: >-
+  I track the vulnerabilities and threat actors that matter to enterprises across
+  the region, and turn them into advisories security teams can act on the same day.
+about:
+  - "I spend my days deciding which of the thousands of new vulnerabilities actually matter to the organisations I look after, then writing the short version that helps someone patch before the weekend."
+  - "Seven months into threat intelligence, and counting, after starting on a SOC service desk. I write VIA and TIA advisories for enterprise clients, keep the coverage honest, and I am building the hands-on side: exposure validation in an isolated lab, so an advisory can say more than 'patch it'."
+facts:
+  - label: Based in
+    value: Kuala Lumpur, Malaysia (GMT+8)
+  - label: Focus
+    value: Asia-Pacific enterprise exposure
+  - label: Daily
+    value: VIA / TIA advisories
+  - label: Open to
+    value: London and Singapore
+portrait: /images/portrait.jpg
+portrait_caption: Kuala Lumpur, 2026
+email: ram@example.com
+linkedin: https://www.linkedin.com/in/your-handle
+github: https://github.com/your-handle
+instagram: https://www.instagram.com/your-handle
+footer_note: Sample entries marked placeholder

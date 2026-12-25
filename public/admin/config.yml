@@ -1,0 +1,283 @@
+# Decap CMS configuration.
+#
+# Before the CMS works on your deployed site, replace:
+#   - repo:      your GitHub username and repository name
+#   - base_url:  https://YOUR-PROJECT.vercel.app/api   (the free Vercel subdomain)
+#   - site_url:  https://YOUR-PROJECT.vercel.app
+#
+# Local editing: run `npx decap-server` in one terminal and `npm run dev` in another,
+# then open http://localhost:3000/admin. local_backend writes straight to these files.
+
+local_backend: true
+
+backend:
+  name: github
+  repo: your-github-username/cti-portfolio
+  branch: main
+  base_url: https://your-project.vercel.app/api
+
+publish_mode: simple
+media_folder: public/uploads
+public_folder: /uploads
+site_url: https://your-project.vercel.app
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Short description, widget: text, hint: "One or two lines. Shown on the card." }
+      - { name: context, label: Context line, widget: string, default: "TechLab · 2026", hint: "Small label above the title, e.g. the client or the year." }
+      - { name: order, label: Sort order, widget: number, default: 10, value_type: int, hint: "Lower numbers appear first." }
+      - { name: tags, label: Tags, widget: list, default: [], required: false }
+      - { name: link, label: External link, widget: string, required: false, hint: "Paste a GitHub or demo link, or leave it empty." }
+      - { name: pdf, label: PDF attachment, widget: file, required: false, hint: "Upload the redacted PDF, or leave it empty." }
+      - { name: image, label: Card screenshot, widget: image, required: false, hint: "Upload your own 16:9 screenshot to replace the generated cover." }
+      - name: gallery
+        label: Proof screenshots
+        widget: list
+        required: false
+        default: []
+        field: { name: image, label: Image, widget: image }
+      - { name: placeholder, label: Mark as placeholder, widget: boolean, default: true }
+      - { name: body, label: Write-up, widget: markdown }
+
+  - name: posts
+    label: Newsletter
+    label_singular: Newsletter post
+    folder: content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - name: category
+        label: Type
+        widget: select
+        options: [VIA, TIA, Vulnerability Assessment]
+        hint: "VIA, TIA or Vulnerability Assessment. The advisory detail block and the What? / Why? block only show on VIA and TIA posts."
+      - name: byline
+        label: Byline
+        widget: string
+        required: false
+        default: "By Ramprakash Rabindran, Cyber Threat Intelligence Analyst"
+        hint: "Replace with your own byline, or clear it to use the default."
+      - { name: summary, label: Standfirst, widget: text, hint: "One or two sentences under the title. Shows on the newsletter list too." }
+      - { name: tags, label: Tags, widget: list, default: [], required: false }
+      - name: what
+        label: "Summary block: What?"
+        widget: text
+        required: false
+        hint: "VIA and TIA only. What happened, in two or three sentences. Vulnerability Assessment posts never show this."
+      - name: why
+        label: "Summary block: Why?"
+        widget: text
+        required: false
+        hint: "VIA and TIA only. Why it matters to a client, in two or three sentences."
+      - name: mitre_attack
+        label: "Detail: MITRE ATT&CK"
+        widget: object
+        required: false
+        hint: "VIA and TIA only. Switch to not applicable when the advisory maps to no technique."
+        fields:
+          - { name: applicable, label: "Applicable to this advisory?", widget: boolean, default: true }
+          - { name: content, label: Techniques, widget: text, required: false, hint: "One per line, e.g. T1190 Exploit Public-Facing Application." }
+      - name: affected_versions
+        label: "Detail: Affected versions"
+        widget: object
+        required: false
+        hint: "VIA and TIA only. Switch to not applicable when no product version is affected."
+        fields:
+          - { name: applicable, label: "Applicable to this advisory?", widget: boolean, default: true }
+          - { name: content, label: Versions, widget: text, required: false, hint: "One per line, e.g. vCenter Server 8.0 before 8.0 U3b." }
+      - name: fixed_versions
+        label: "Detail: Fixed versions"
+        widget: object
+        required: false
+        hint: "VIA and TIA only. Switch to not applicable when there is no fix yet."
+        fields:
+          - { name: applicable, label: "Applicable to this advisory?", widget: boolean, default: true }
+          - { name: content, label: Versions, widget: text, required: false, hint: "One per line, e.g. 8.0 U3b build 24022515." }
+      - name: iocs
+        label: "Detail: IOCs"
+        widget: object
+        required: false
+        hint: "VIA and TIA only. Switch to not applicable when no indicator is published."
+        fields:
+          - { name: applicable, label: "Applicable to this advisory?", widget: boolean, default: true }
+          - { name: content, label: Indicators, widget: text, required: false, hint: "One per line, e.g. 203.0.113.14 C2, or a SHA256 hash." }
+      - { name: placeholder, label: Mark as placeholder, widget: boolean, default: true }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: travel
+    label: Travel and inspiration
+    files:
+      - name: travel
+        label: Travel page
+        file: content/travel.yml
+        fields:
+          - { name: intro, label: Page intro, widget: string, hint: "One short line. This is the sentence under the page title." }
+          - { name: intro_note, label: Small line under the intro, widget: string, required: false, hint: "Optional. How to use the deck, e.g. drag it or scroll." }
+          - name: trips
+            label: Trips
+            widget: list
+            summary: "{{fields.place}} · {{fields.date}}"
+            hint: "Newest first. The order here is the order of the deck."
+            fields:
+              - { name: place, label: Place, widget: string, hint: "City only, e.g. Krabi." }
+              - { name: country, label: Country, widget: string, required: false, hint: "Shows after the place, e.g. Thailand." }
+              - { name: date, label: Month and year, widget: string, hint: "Written out, e.g. November 2026." }
+              - { name: line, label: One line about the trip, widget: text, hint: "One sentence in your own voice. Replace the sample line." }
+              - { name: image, label: Cover photo, widget: image, required: false, hint: "16:10 landscape works best. Leave empty for the labelled placeholder." }
+              - { name: video, label: Video or Instagram reel link, widget: string, required: false, hint: "Paste the full link. It opens in a new tab as 'Watch the reel'." }
+              - { name: placeholder, label: Mark as placeholder, widget: boolean, default: true }
+          - name: inspiration
+            label: Inspiration entries
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "Films, books, anything. Add as many as you like."
+            fields:
+              - { name: title, label: Title, widget: string, hint: "Film or work, e.g. Dune." }
+              - { name: meta, label: Small line under the title, widget: string, required: false, hint: "Director and year, e.g. Denis Villeneuve, 2021." }
+              - { name: note, label: Your note, widget: text, hint: "One or two lines on why it matters to you." }
+              - { name: poster, label: Poster, widget: image, required: false, hint: "Portrait 3:4 works best. Leave empty for the labelled placeholder." }
+              - { name: link, label: Link, widget: string, required: false, hint: "Optional. Trailer, review, wherever it lives." }
+              - { name: placeholder, label: Mark as placeholder, widget: boolean, default: false }
+
+  - name: about
+    label: About page
+    files:
+      - name: about
+        label: About cards
+        file: content/about.yml
+        fields:
+          - { name: intro, label: Intro paragraph, widget: text }
+          - name: groups
+            label: Card groups
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "High school, university, interests and hobbies. Add, rename or reorder groups here."
+            fields:
+              - { name: title, label: Group title, widget: string }
+              - { name: kicker, label: Small line above the cards, widget: string, required: false }
+              - { name: note, label: Note under the heading, widget: string, required: false }
+              - name: items
+                label: Cards
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Card title, widget: string }
+                  - { name: line, label: One line about it, widget: text }
+                  - { name: image, label: Picture, widget: image, required: false, hint: "4:3 works best. Leave empty to keep the labelled placeholder." }
+                  - { name: placeholder, label: Mark as sample card, widget: boolean, default: true }
+
+  - name: skills
+    label: Skills
+    files:
+      - name: skills
+        label: Skills list
+        file: content/skills.yml
+        fields:
+          - name: categories
+            label: Categories
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Category name, widget: string }
+              - name: skills
+                label: Skills in this category
+                widget: list
+                summary: "{{fields.label}}"
+                hint: "Reorder here to reorder the page."
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: abbr, label: Wordmark, widget: string, required: false, hint: "Used when no logo is chosen, e.g. MISP." }
+                  - name: logo
+                    label: Logo
+                    widget: select
+                    required: false
+                    options:
+                      - { label: Wireshark, value: wireshark }
+                      - { label: Python, value: python }
+                      - { label: Bash, value: gnubash }
+                      - { label: Git, value: git }
+                      - { label: Docker, value: docker }
+                      - { label: Splunk, value: splunk }
+                      - { label: Elastic, value: elastic }
+                      - { label: Elasticsearch, value: elasticsearch }
+                      - { label: VirusTotal, value: virustotal }
+                      - { label: Metasploit, value: metasploit }
+                      - { label: Kali Linux, value: kalilinux }
+                      - { label: Burp Suite, value: burpsuite }
+                      - { label: OWASP, value: owasp }
+                      - { label: Grafana, value: grafana }
+                      - { label: Linux, value: linux }
+                      - { label: GitHub, value: github }
+                      - { label: Terraform, value: terraform }
+                      - { label: Figma, value: figma }
+                  - { name: custom_logo, label: Upload your own logo, widget: image, required: false, hint: "Overrides the logo above. SVG or transparent PNG works best." }
+                  - { name: note, label: Note, widget: string, required: false, hint: "One line under the name." }
+
+  - name: certifications
+    label: Certifications
+    files:
+      - name: certifications
+        label: Certification list
+        file: content/certifications.yml
+        fields:
+          - name: certifications
+            label: Certificates
+            widget: list
+            summary: "{{fields.name}} ({{fields.year}})"
+            fields:
+              - { name: name, label: Certificate name, widget: string, hint: "Copy the name exactly as it is printed on the certificate." }
+              - { name: issuer, label: Issuer, widget: string, hint: "Who issued it, e.g. Cisco Networking Academy." }
+              - { name: year, label: Year, widget: string, hint: "The year on the certificate." }
+              - { name: status, label: Status, widget: string, hint: "Completed 5 Nov 2025, or Valid until 10 Sep 2027 if it expires." }
+              - { name: note, label: Detail line, widget: string, required: false, hint: "Optional. Provider, campus or certificate number." }
+
+  - name: site
+    label: Site settings
+    files:
+      - name: site
+        label: Home page, portrait and contact
+        file: content/site.yml
+        fields:
+          - { name: name, label: Name, widget: string, hint: "Replace with your full name." }
+          - { name: logo, label: Nav wordmark, widget: string, hint: "Shown top left. Replace .ramprakash with your own wordmark." }
+          - { name: role, label: Role, widget: string, hint: "Replace with your job title." }
+          - { name: location, label: Location, widget: string, hint: "Replace with your city and country." }
+          - { name: greeting, label: Greeting line, widget: string, hint: "Replace with your own hello." }
+          - { name: intro_lead, label: Intro line (the goofy one), widget: string, required: false, hint: "First line of the home intro. Replace it with your own joke." }
+          - { name: intro_body, label: Intro body, widget: text, required: false, hint: "Two or three sentences. Replace with your own words, or delete both intro fields to hide it." }
+          - { name: headline_prefix, label: Headline (before the rotating word), widget: string, hint: "Replace with your own headline. The orange word below finishes the sentence." }
+          - { name: rotating, label: Rotating words, widget: list, default: [], hint: "Replace with your own, e.g. threat actors, patch windows, client advisories." }
+          - { name: availability, label: Availability line, widget: string, hint: "Replace with your status, e.g. Open to CTI roles in London." }
+          - { name: statement, label: Opening statement, widget: text, hint: "Replace with one serious sentence about the work." }
+          - { name: about, label: About paragraphs, widget: list, default: [], hint: "Replace with your own. The first paragraph is set large." }
+          - name: facts
+            label: Facts
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Value, widget: string }
+          - { name: portrait, label: Portrait, widget: image, required: false, hint: "Upload your own portrait, 4:5 crop. Until then the labelled placeholder stays." }
+          - { name: portrait_caption, label: Portrait caption, widget: string, required: false, hint: "Replace with where and when the photo was taken." }
+          - { name: email, label: Email, widget: string, hint: "Replace ram@example.com with the address you want people to use." }
+          - { name: linkedin, label: LinkedIn URL, widget: string, required: false, hint: "Replace with your real LinkedIn profile URL." }
+          - { name: github, label: GitHub URL, widget: string, required: false, hint: "Replace with your real GitHub URL." }
+          - { name: instagram, label: Instagram URL, widget: string, required: false, hint: "Replace with your Instagram URL. The share button copies the post link and opens it." }
+          - { name: footer_note, label: Footer note, widget: string, hint: "Replace with a short footer line, or clear it." }

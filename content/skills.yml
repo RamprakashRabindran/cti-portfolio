@@ -1,0 +1,220 @@
+categories:
+  - name: Threat intelligence
+    skills:
+      - label: Threat Intelligence
+        abbr: TI
+        logo: ""
+        custom_logo: ""
+        note: Daily VIA and TIA advisories
+      - label: IOC Enrichment
+        abbr: IOC
+        logo: ""
+        custom_logo: ""
+        note: Corroboration and packaging
+      - label: Dark Web Monitoring
+        abbr: DWM
+        logo: ""
+        custom_logo: ""
+        note: Exposure checks and credential leaks
+      - label: Malware Analysis
+        abbr: MAL
+        logo: ""
+        custom_logo: ""
+        note: Static triage before escalation
+      - label: Threat Hunting
+        abbr: HUNT
+        logo: ""
+        custom_logo: ""
+        note: Hypothesis-led searches
+      - label: Advisory Writing
+        abbr: VIA
+        logo: ""
+        custom_logo: ""
+        note: Client-facing vulnerability and actor reporting
+
+  - name: Vulnerability and exposure
+    skills:
+      - label: Vulnerability Assessment
+        abbr: VA
+        logo: ""
+        custom_logo: ""
+        note: Triage, prioritisation and exposure
+      - label: CVSS
+        abbr: CVSS
+        logo: ""
+        custom_logo: ""
+        note: Severity scoring
+      - label: CISA KEV
+        abbr: KEV
+        logo: ""
+        custom_logo: ""
+        note: Exploitation watch
+      - label: Nessus
+        abbr: NESSUS
+        logo: ""
+        custom_logo: ""
+        note: Authenticated scanning
+      - label: CIS Benchmarks
+        abbr: CIS
+        logo: ""
+        custom_logo: ""
+        note: Hardening baselines
+
+  - name: Platforms and analysis
+    skills:
+      - label: MISP
+        abbr: MISP
+        logo: ""
+        custom_logo: ""
+        note: IOC sharing and taxonomies
+      - label: VirusTotal
+        abbr: ""
+        logo: virustotal
+        custom_logo: ""
+        note: Hash and sample triage
+      - label: Splunk
+        abbr: ""
+        logo: splunk
+        custom_logo: ""
+        note: SPL searches and alert review
+      - label: Elastic
+        abbr: ""
+        logo: elastic
+        custom_logo: ""
+        note: Kibana dashboards
+      - label: Wireshark
+        abbr: ""
+        logo: wireshark
+        custom_logo: ""
+        note: PCAP triage and protocol filters
+
+  - name: Detection and malware
+    skills:
+      - label: YARA
+        abbr: YARA
+        logo: ""
+        custom_logo: ""
+        note: Rule writing for samples
+      - label: Sigma
+        abbr: SIGMA
+        logo: ""
+        custom_logo: ""
+        note: Portable detection rules
+
+  - name: Languages and automation
+    skills:
+      - label: Python
+        abbr: ""
+        logo: python
+        custom_logo: ""
+        note: Programming and automation
+      - label: Bash
+        abbr: BASH
+        logo: ""
+        custom_logo: ""
+        note: Shell scripting
+      - label: SQL
+        abbr: SQL
+        logo: ""
+        custom_logo: ""
+        note: Queries and reporting
+
+  - name: Cloud and infrastructure
+    skills:
+      - label: AWS
+        abbr: AWS
+        logo: amazonwebservices
+        custom_logo: ""
+        note: Cloud service
+      - label: Microsoft Azure
+        abbr: AZ
+        logo: microsoftazure
+        custom_logo: ""
+        note: Cloud service
+      - label: Terraform
+        abbr: TF
+        logo: terraform
+        custom_logo: ""
+        note: Infrastructure as code
+      - label: Docker
+        abbr: DOCKER
+        logo: docker
+        custom_logo: ""
+        note: Containers
+
+  - name: Defensive engineering
+    skills:
+      - label: Zero Trust
+        abbr: ZT
+        logo: ""
+        custom_logo: ""
+        note: Architecture reviews
+      - label: Active Directory
+        abbr: AD
+        logo: ""
+        custom_logo: ""
+        note: Identity and access hardening
+      - label: Network Segmentation
+        abbr: SEG
+        logo: ""
+        custom_logo: ""
+        note: Containment by design
+      - label: Privileged Access Management
+        abbr: PAM
+        logo: ""
+        custom_logo: ""
+        note: Credential control
+
+  - name: Security testing
+    skills:
+      - label: Kali Linux
+        abbr: KALI
+        logo: kalilinux
+        custom_logo: ""
+        note: Penetration testing
+      - label: Burp Suite
+        abbr: BURP
+        logo: burpsuite
+        custom_logo: ""
+        note: Web application testing
+      - label: Nmap
+        abbr: NMAP
+        logo: ""
+        custom_logo: ""
+        note: Network discovery
+
+  - name: Design and product
+    skills:
+      - label: Figma
+        abbr: ""
+        logo: figma
+        custom_logo: ""
+        note: Product design
+      - label: UX Research
+        abbr: UX
+        logo: ""
+        custom_logo: ""
+        note: User testing and journey mapping
+
+  - name: Frameworks and standards
+    skills:
+      - label: MITRE ATT&CK
+        abbr: ATT&CK
+        logo: ""
+        custom_logo: ""
+        note: Technique mapping
+      - label: NIST CSF
+        abbr: NIST
+        logo: ""
+        custom_logo: ""
+        note: IPDRR functions
+      - label: ISO/IEC 27001
+        abbr: ISO
+        logo: ""
+        custom_logo: ""
+        note: Information security management
+      - label: PDPA and PDPC
+        abbr: PDPA
+        logo: ""
+        custom_logo: ""
+        note: Malaysia and Singapore reporting

@@ -1,0 +1,57 @@
+# Travel and inspiration page. Everything here is editable in the CMS under
+# "Travel and inspiration". Trips show in the order listed: newest first.
+
+intro: "I love travelling and documenting it."
+intro_note: "Six places so far. Drag the deck, scroll, or use the numbers."
+
+trips:
+  - place: Krabi
+    country: Thailand
+    date: November 2026
+    line: Longtail boats, limestone cliffs, and a camera roll I still have not sorted.
+    image: ""
+    video: ""
+    placeholder: true
+  - place: Bangkok
+    country: Thailand
+    date: November 2026
+    line: Two days, too much food, and a BTS card I kept forgetting to top up.
+    image: ""
+    video: ""
+    placeholder: true
+  - place: Da Nang
+    country: Vietnam
+    date: September 2025
+    line: Beach in the morning, mountains by lunch, and a lot of coffee in between.
+    image: ""
+    video: ""
+    placeholder: true
+  - place: Singapore
+    country: Singapore
+    date: July 2025
+    line: Walked more than I planned and ate more than I should have.
+    image: ""
+    video: ""
+    placeholder: true
+  - place: Bangalore
+    country: India
+    date: January 2023
+    line: First time in India. Traffic, filter coffee, and a city that never quite slows down.
+    image: ""
+    video: ""
+    placeholder: true
+  - place: Kathmandu
+    country: Nepal
+    date: August 2017
+    line: The trip that started it, and the flight over the Himalayas I still bring up.
+    image: ""
+    video: ""
+    placeholder: true
+
+inspiration:
+  - title: Dune
+    meta: Denis Villeneuve
+    note: I love the fusion of war and modern technology in it, and I admire the director.
+    poster: ""
+    link: ""
+    placeholder: false

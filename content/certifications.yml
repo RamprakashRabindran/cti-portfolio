@@ -1,0 +1,58 @@
+# Every entry below was read off the certificate in the Drive folder. Nothing here is inferred.
+# name / issuer / year / status are the four fields to edit; note is optional detail.
+certifications:
+  - name: Cyfirma Certified Engineer
+    issuer: CYFIRMA
+    year: 2026
+    status: Completed 10 Sep 2026
+    note: ETLM (External Threat Landscape Management) portfolio. Certificate CCD26-5671.
+  - name: CyberOps Associate
+    issuer: Cisco Networking Academy
+    year: 2025
+    status: Completed 5 Nov 2025
+    note: Delivered through Curtin University (Global).
+  - name: Network Security
+    issuer: Cisco Networking Academy
+    year: 2025
+    status: Completed 2 Oct 2025
+    note: Delivered through Curtin University (Global).
+  - name: "CCNA: Enterprise Networking, Security, and Automation"
+    issuer: Cisco Networking Academy
+    year: 2025
+    status: Completed 18 Jun 2025
+    note: Curtin University of Technology, Sarawak Campus.
+  - name: "CCNA: Switching, Routing, and Wireless Essentials"
+    issuer: Cisco Networking Academy
+    year: 2025
+    status: Completed 18 Jun 2025
+    note: Curtin University of Technology, Sarawak Campus.
+  - name: "CCNAv7: Introduction to Networks"
+    issuer: Cisco Networking Academy
+    year: 2024
+    status: Completed 18 Jun 2024
+    note: ""
+  - name: Product Management - Competitive and Market Analytics for Product Managers
+    issuer: Codecademy
+    year: 2024
+    status: Completed 4 Jul 2024
+    note: ""
+  - name: Learn User Research - Evaluative Course
+    issuer: Codecademy
+    year: 2024
+    status: Completed 30 Jun 2024
+    note: ""
+  - name: Product Management - An Overview Course
+    issuer: Codecademy
+    year: 2024
+    status: Completed 25 Jun 2024
+    note: ""
+  - name: Foundations of User Experience (UX) Design
+    issuer: Google, via Coursera
+    year: 2024
+    status: Completed 8 Jan 2024
+    note: ""
+  - name: Crash Course on Python
+    issuer: Google, via Coursera
+    year: 2022
+    status: Completed 31 Jan 2022
+    note: ""
