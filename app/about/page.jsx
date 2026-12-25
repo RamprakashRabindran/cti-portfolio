@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import AboutStack from '@/components/AboutStack';
+import RecordDeck from '@/components/RecordDeck';
 import MediaFrame from '@/components/MediaFrame';
 import SplitWords from '@/components/SplitWords';
 import { getAbout, getSite } from '@/lib/content';
@@ -47,7 +47,7 @@ export default function AboutPage() {
       </header>
 
       <div className="mt-16">
-        <AboutStack groups={about.groups} />
+        <RecordDeck groups={about.groups} />
       </div>
 
       <div className="mt-20 border-t border-ink/[0.08] pt-10">
