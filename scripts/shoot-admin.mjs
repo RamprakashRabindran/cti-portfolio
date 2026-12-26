@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage','--font-render-hinting=none'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+await page.goto('https://cti-portfolio-six.vercel.app/admin', { waitUntil: 'networkidle2', timeout: 60000 });
+await new Promise(r=>setTimeout(r,2500));
+await page.screenshot({ path: '/downloads/admin-login-390.png' });
+const txt = await page.evaluate(() => document.body.innerText.slice(0, 300));
+console.log(JSON.stringify(txt));
+await browser.close();
