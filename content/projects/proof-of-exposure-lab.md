@@ -4,7 +4,7 @@ summary: A university final-year research project exploring how UX design can
   make quantum security technologies more understandable and accessible,
   introducing Quantum Safety Key (QSK) and Quantum Transaction Verification
   (QTV) concepts for secure digital banking.
-context: Curtin University · Final Year Project · 2026
+context: Curtin University · Final Year Project · 2025
 order: 5
 tags:
   - Quantum Computing
