@@ -99,7 +99,7 @@ function TripCard({ trip, index, progress, total, onNext }) {
               </span>
             </a>
           ) : (
-            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink/25">Video link in CMS</span>
+            <span aria-hidden />
           )}
 
           <button
@@ -311,10 +311,6 @@ export default function TravelDeck({ trips }) {
               </ul>
             </div>
           </div>
-        </div>
-
-        <div className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/30 lg:hidden">
-          Drag the card, or keep scrolling
         </div>
       </div>
     </div>
