@@ -1,57 +1,62 @@
-# Travel and inspiration page. Everything here is editable in the CMS under
-# "Travel and inspiration". Trips show in the order listed: newest first.
-
-intro: "I love travelling and documenting it."
-intro_note: "Six places so far. Drag the deck, scroll, or use the numbers."
-
+intro: When I'm not chasing cyber threats, I'm chasing new countries.
+intro_note: "A little collection of places I've been. Got to keep the memories with you. "
 trips:
   - place: Krabi
     country: Thailand
     date: November 2026
-    line: Longtail boats, limestone cliffs, and a camera roll I still have not sorted.
-    image: ""
+    line: Longtail boats, limestone cliffs, and a camera roll I still have not
+      sorted.
+    image: /uploads/whatsapp-image-2026-12-26-at-9.56.05-pm.jpeg
     video: ""
-    placeholder: true
+    placeholder: false
   - place: Bangkok
     country: Thailand
     date: November 2026
-    line: Two days, too much food, and a BTS card I kept forgetting to top up.
-    image: ""
+    line: Went to Bangkok for Joji, fell in love with the City, came home with an
+      empty wallet.
+    image: /uploads/whatsapp-image-2026-12-26-at-9.54.48-pm.jpeg
     video: ""
-    placeholder: true
+    placeholder: false
   - place: Da Nang
     country: Vietnam
     date: September 2025
     line: Beach in the morning, mountains by lunch, and a lot of coffee in between.
-    image: ""
+    image: /uploads/whatsapp-image-2026-12-26-at-10.00.43-pm.jpeg
     video: ""
-    placeholder: true
+    placeholder: false
   - place: Singapore
     country: Singapore
     date: July 2025
-    line: Walked more than I planned and ate more than I should have.
-    image: ""
+    line: Singapore was beautiful. My sense of direction, however, was fighting for
+      its life.
+    image: /uploads/whatsapp-image-2026-12-26-at-10.06.00-pm-1-.jpeg
     video: ""
-    placeholder: true
+    placeholder: false
   - place: Bangalore
     country: India
     date: January 2023
-    line: First time in India. Traffic, filter coffee, and a city that never quite slows down.
-    image: ""
+    line: First time in India. Traffic, filter coffee, and a city that never quite
+      slows down.
+    image: /uploads/whatsapp-image-2026-12-26-at-10.02.22-pm.jpeg
     video: ""
-    placeholder: true
+    placeholder: false
   - place: Kathmandu
     country: Nepal
     date: August 2017
-    line: The trip that started it, and the flight over the Himalayas I still bring up.
-    image: ""
+    line: Flew above the Himalayas, drove through mountains wrapped in clouds, and
+      along the way fell in love with adventure.
+    image: /uploads/whatsapp-image-2026-12-26-at-10.06.00-pm.jpeg
     video: ""
-    placeholder: true
-
+    placeholder: false
 inspiration:
   - title: Dune
     meta: Denis Villeneuve
-    note: I love the fusion of war and modern technology in it, and I admire the director.
-    poster: ""
+    note: An absolute masterpiece. The fusion of futuristic technology, ancient
+      warfare, breathtaking visuals, and phenomenal direction is simply unreal.
+      Every frame feels like a painting, every battle feels legendary, and every
+      moment pulls me deeper into its universe. Plus, Denis Villeneuve's
+      extraordinary vision and storytelling inspire me to think beyond the
+      ordinary. I'm genuinely in love with this film.
+    poster: /uploads/whatsapp-image-2026-12-26-at-10.17.29-pm.jpeg
     link: ""
     placeholder: false
