@@ -1,6 +1,7 @@
 import './globals.css';
 import { Manrope, JetBrains_Mono } from 'next/font/google';
 import Nav from '@/components/Nav';
+import { LightboxProvider } from '@/components/Lightbox';
 import Footer from '@/components/Footer';
 import ScrollProgress from '@/components/ScrollProgress';
 import { getSite } from '@/lib/content';
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
+        <LightboxProvider>
         <ScrollProgress />
         <Nav name={site.logo || site.name} />
         <div className="relative">
@@ -57,6 +59,7 @@ export default function RootLayout({ children }) {
           <main className="mx-auto w-full max-w-content px-6 sm:px-8">{children}</main>
         </div>
         <Footer site={site} />
+        </LightboxProvider>
       </body>
     </html>
   );

@@ -140,7 +140,15 @@ collections:
               - { name: country, label: Country, widget: string, required: false, hint: "Shows after the place, e.g. Thailand." }
               - { name: date, label: Month and year, widget: string, hint: "Written out, e.g. November 2026." }
               - { name: line, label: One line about the trip, widget: text, hint: "One sentence in your own voice. Replace the sample line." }
-              - { name: image, label: Cover photo, widget: image, required: false, hint: "16:10 landscape works best. Leave empty for the labelled placeholder." }
+              - { name: image, label: Cover photo, widget: image, required: false, hint: "Any shape works: the frame is portrait and the photo is shown whole, never cropped. Phone photos are perfect. Leave empty for the labelled placeholder." }
+              - name: photos
+                label: More pictures from this trip
+                widget: list
+                required: false
+                default: []
+                summary: "{{fields.image}}"
+                hint: "Add as many as you like. Each one is shown whole in a square tile, three across."
+                field: { name: image, label: Picture, widget: image }
               - { name: video, label: Video or Instagram reel link, widget: string, required: false, hint: "Paste the full link. It opens in a new tab as 'Watch the reel'." }
               - { name: placeholder, label: Mark as placeholder, widget: boolean, default: true }
           - name: inspiration
@@ -247,6 +255,26 @@ collections:
               - { name: year, label: Year, widget: string, hint: "The year on the certificate." }
               - { name: status, label: Status, widget: string, hint: "Completed 5 Nov 2025, or Valid until 10 Sep 2027 if it expires." }
               - { name: note, label: Detail line, widget: string, required: false, hint: "Optional. Provider, campus or certificate number." }
+
+  - name: experience
+    label: Experience
+    files:
+      - name: experience
+        label: Roles
+        file: content/experience.yml
+        fields:
+          - name: roles
+            label: Roles
+            widget: list
+            summary: "{{fields.role}} · {{fields.duration}}"
+            hint: "Newest first. Each one is a stop on the About page rail."
+            fields:
+              - { name: role, label: Role title, widget: string }
+              - { name: employer, label: Employer, widget: string, required: false, hint: "Leave empty and the line is hidden. It is empty now because nothing on the site names an employer." }
+              - { name: period, label: Period, widget: string, required: false, hint: "Optional, e.g. May 2025 to May 2026. Leave empty to show only the duration." }
+              - { name: duration, label: Duration, widget: string, hint: "Short, e.g. 7 months, and counting." }
+              - { name: current, label: Current role, widget: boolean, default: false }
+              - { name: summary, label: Two lines about the role, widget: text }
 
   - name: site
     label: Site settings

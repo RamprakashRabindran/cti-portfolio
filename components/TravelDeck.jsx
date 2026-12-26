@@ -3,9 +3,41 @@
 import { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import MediaFrame from '@/components/MediaFrame';
+import { useLightbox } from '@/components/Lightbox';
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
+}
+
+// Every picture a trip has, in the order it appears on the card, so the viewer can step through them.
+function tripImages(trip) {
+  const list = [];
+  if (trip.imageSrc) list.push({ src: trip.imageSrc, alt: `${trip.place}${trip.country ? `, ${trip.country}` : ''}` });
+  (trip.photos || []).forEach((photo, index) => {
+    list.push({ src: photo.src, alt: `${trip.place} photo ${index + 1}` });
+  });
+  return list;
+}
+
+// A press on the card opens the pictures full size, but a drag to the next card must not.
+function useTripTap(trip) {
+  const { open } = useLightbox();
+  const start = useRef(null);
+
+  function onPointerDown(event) {
+    start.current = { x: event.clientX, y: event.clientY };
+  }
+
+  function onClick(event) {
+    if (event.target.closest('a,button')) return;
+    const from = start.current;
+    if (from && Math.hypot(event.clientX - from.x, event.clientY - from.y) > 8) return;
+    const images = tripImages(trip);
+    if (!images.length) return;
+    open({ images, index: 0, caption: `${trip.place}${trip.country ? `, ${trip.country}` : ''}` });
+  }
+
+  return { onPointerDown, onClick };
 }
 
 function TripCard({ trip, index, progress, total, onNext }) {
@@ -20,15 +52,22 @@ function TripCard({ trip, index, progress, total, onNext }) {
     value < 0 ? clamp(1 + value * 2.6, 0, 1) : 1
   );
   const zIndex = 200 - index;
+  const tap = useTripTap(trip);
 
   return (
     <motion.article
       style={{ x, y, scale, rotate, rotateX, opacity, zIndex, transformPerspective: 1200 }}
       className="absolute inset-x-0 top-0 flex h-full flex-col overflow-hidden border border-ink/[0.1] bg-white shadow-[0_24px_60px_-40px_rgba(17,17,17,0.45)]"
     >
-      <motion.div style={{ opacity: contentOpacity }} className="flex h-full min-h-0 flex-col">
+      <motion.div
+        style={{ opacity: contentOpacity }}
+        onPointerDown={tap.onPointerDown}
+        onClick={tap.onClick}
+        className="flex h-full min-h-0 flex-col"
+      >
       <div className="relative">
-        <MediaFrame src={trip.imageSrc} label="Cover photo · 16:9" ratio="aspect-[16/9]" />
+        <TripCover trip={trip} />
+        <TripPhotos trip={trip} />
         <span className="absolute right-3 top-3 border border-ink/15 bg-white/90 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-ink/45">
           {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
         </span>
@@ -37,11 +76,6 @@ function TripCard({ trip, index, progress, total, onNext }) {
       <div className="flex min-h-0 flex-1 flex-col px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
         <div className="flex items-baseline justify-between gap-3">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{trip.date}</p>
-          {trip.placeholder ? (
-            <span className="border border-ink/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink/40">
-              Placeholder
-            </span>
-          ) : null}
         </div>
 
         <h3 className="mt-3 text-[clamp(1.7rem,4.4vw,2.5rem)] font-medium leading-[1.02] tracking-[-0.04em]">
@@ -86,8 +120,22 @@ function StaticDeck({ trips }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2">
       {trips.map((trip, index) => (
-        <article key={`${trip.place}-${index}`} className="flex flex-col border border-ink/[0.1] bg-white">
-          <MediaFrame src={trip.imageSrc} label="Cover photo · 16:9" ratio="aspect-[16/9]" />
+        <StaticTrip key={`${trip.place}-${index}`} trip={trip} />
+      ))}
+    </div>
+  );
+}
+
+function StaticTrip({ trip }) {
+  const tap = useTripTap(trip);
+  return (
+        <article
+          onPointerDown={tap.onPointerDown}
+          onClick={tap.onClick}
+          className="flex flex-col border border-ink/[0.1] bg-white"
+        >
+          <TripCover trip={trip} className="h-[300px] sm:h-[340px]" />
+          <TripPhotos trip={trip} />
           <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{trip.date}</p>
             <h3 className="mt-3 text-[1.5rem] font-medium leading-[1.05] tracking-[-0.035em]">
@@ -107,6 +155,68 @@ function StaticDeck({ trips }) {
             ) : null}
           </div>
         </article>
+  );
+}
+
+// A travel picture shown whole. His photos come off a phone, mostly 3:4 or taller, so the frame
+// is a portrait one and the photo sits inside it uncropped on a white ground. Nothing is cut off
+// and there is no grey band to look at, because the ground is the card itself.
+function TripCover({ trip, className = 'h-[min(46vh,420px)]' }) {
+  const { open } = useLightbox();
+  if (!trip.imageSrc) {
+    return <MediaFrame label="Picture" ratio="aspect-[3/4]" />;
+  }
+  return (
+    <div className={`flex w-full items-center justify-center bg-white ${className}`}>
+      <button
+        type="button"
+        aria-label={`Open the ${trip.place} picture full size`}
+        onClick={() =>
+          open({
+            images: tripImages(trip),
+            index: 0,
+            caption: `${trip.place}${trip.country ? `, ${trip.country}` : ''}`,
+          })
+        }
+        className="flex h-full w-full cursor-zoom-in items-center justify-center"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={trip.imageSrc}
+          alt=""
+          loading="lazy"
+          className="max-h-full w-auto max-w-full object-contain"
+        />
+      </button>
+    </div>
+  );
+}
+
+// Extra pictures for one trip. Square cells keep a mixed set of shapes tidy without cropping any
+// of them, and three across stays readable on a phone.
+function TripPhotos({ trip }) {
+  const { open } = useLightbox();
+  if (!trip.photos || trip.photos.length === 0) return null;
+  const images = tripImages(trip);
+  return (
+    <div className="grid grid-cols-3 gap-1.5 bg-white px-1.5 pb-1.5">
+      {trip.photos.map((photo, index) => (
+        <button
+          key={`${photo.src}-${index}`}
+          type="button"
+          aria-label={`Open photo ${index + 1} of ${trip.place} full size`}
+          onClick={() =>
+            open({
+              images,
+              index: trip.imageSrc ? index + 1 : index,
+              caption: `${trip.place}${trip.country ? `, ${trip.country}` : ''}`,
+            })
+          }
+          className="flex aspect-square cursor-zoom-in items-center justify-center bg-ink/[0.03]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photo.src} alt="" loading="lazy" className="max-h-full w-auto max-w-full object-contain" />
+        </button>
       ))}
     </div>
   );

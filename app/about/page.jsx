@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import AchievementDeck from '@/components/AchievementDeck';
+import ExperienceRail from '@/components/ExperienceRail';
 import MediaFrame from '@/components/MediaFrame';
 import SplitWords from '@/components/SplitWords';
-import { getAbout, getSite } from '@/lib/content';
+import { getAbout, getExperience, getSite } from '@/lib/content';
 import { pageMetadata } from '@/lib/site-url';
 
 export const metadata = pageMetadata({
@@ -14,6 +15,7 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   const site = getSite();
   const about = getAbout();
+  const roles = getExperience();
 
   return (
     <div className="pt-14 sm:pt-16">
@@ -45,6 +47,10 @@ export default function AboutPage() {
           </figcaption>
         </figure>
       </header>
+
+      <div className="mt-16">
+        <ExperienceRail roles={roles} />
+      </div>
 
       <div className="mt-16">
         <AchievementDeck groups={about.groups} />

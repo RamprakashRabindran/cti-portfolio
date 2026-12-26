@@ -1,0 +1,31 @@
+# Experience shown on the About page. Each entry is one stop on the rail.
+# Order here is the order on the page: current role first.
+# "Employer" and "Period" are empty until you fill them in; leave them empty and
+# nothing is shown for them, rather than a placeholder box.
+
+roles:
+  - role: Cyber Threat Intelligence Analyst
+    employer: ""
+    period: ""
+    duration: 7 months, and counting
+    current: true
+    summary: >-
+      Threat landscape monitoring with an Asia-Pacific focus: tracking the vulnerabilities and
+      actors that matter to enterprise estates, and writing the VIA and TIA advisories that client
+      teams act on before the weekend.
+
+  - role: Security Engineer
+    employer: ""
+    period: ""
+    duration: 1 year
+    current: false
+    summary: >-
+      A year on the engineering side of security, before moving across into intelligence.
+
+  - role: UX Design Intern
+    employer: ""
+    period: ""
+    duration: 3 months
+    current: false
+    summary: >-
+      Three months of interface design work.

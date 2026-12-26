@@ -1,9 +1,14 @@
-export default function MediaFrame({ src, label = 'Image', className = '', ratio = 'aspect-[16/9]' }) {
+export default function MediaFrame({ src, label = 'Image', className = '', ratio = 'aspect-[16/9]', fit = 'cover' }) {
   if (src) {
     return (
       <div className={`overflow-hidden bg-ink/[0.03] ${ratio} ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          className={`h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
+        />
       </div>
     );
   }
