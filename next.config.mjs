@@ -8,9 +8,10 @@ const nextConfig = {
       { source: '/admin', destination: '/admin/index.html' },
       // Decap fetches its config relative to the page URL. /admin has no trailing slash, so the
       // browser resolves "config.yml" against the root and asks for /config.yml, not
-      // /admin/config.yml. Without this the editor loads and then dies with "Failed to load
-      // config.yml (404)". Both paths now serve the same file.
-      { source: '/config.yml', destination: '/admin/config.yml' },
+      // /admin/config.yml. The config therefore lives at public/config.yml, which is the file the
+      // editor actually reads; this rewrite keeps /admin/config.yml working for anything that
+      // asks for it by path.
+      { source: '/admin/config.yml', destination: '/config.yml' },
     ];
   },
 };
