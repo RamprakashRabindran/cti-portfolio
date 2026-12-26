@@ -14,7 +14,7 @@ pdf: ""
 image: /covers/advisory-automation-pipeline.svg
 gallery:
   - /uploads/ss1.png
-placeholder: true
+placeholder: false
 ---
 ## The Problem
 
