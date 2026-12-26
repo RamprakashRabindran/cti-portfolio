@@ -18,24 +18,24 @@ const box = await page.evaluate(() => {
   return { x: Math.round(r.left + r.width/2), y: Math.round(r.top + r.height/2) };
 });
 console.log('start index', await read(), 'card centre', JSON.stringify(box));
-async function flick(dy) {
+async function flick(dx) {
   await page.mouse.move(box.x, box.y);
   await page.mouse.down();
-  for (let i=1;i<=6;i++) { await page.mouse.move(box.x, box.y + (dy*i)/6); await new Promise(r=>setTimeout(r,12)); }
+  for (let i=1;i<=6;i++) { await page.mouse.move(box.x + (dx*i)/6, box.y); await new Promise(r=>setTimeout(r,12)); }
   await page.mouse.up();
   await new Promise(r=>setTimeout(r,900));
 }
 await flick(-140);
-console.log('after flick up  ->', await read());
+console.log('after flick left ->', await read());
 await flick(-140);
-console.log('after flick up  ->', await read());
+console.log('after flick left ->', await read());
 await flick(160);
-console.log('after flick down->', await read());
+console.log('after flick right->', await read());
 // keyboard
 await page.focus('[data-deck] [tabindex="0"]');
-await page.keyboard.press('ArrowDown');
+await page.keyboard.press('ArrowRight');
 await new Promise(r=>setTimeout(r,900));
-console.log('after ArrowDown ->', await read());
+console.log('after ArrowRight ->', await read());
 const hint = await page.evaluate(() => {
   const p = [...document.querySelectorAll('[data-deck] p')].find(p => /cycle/i.test(p.textContent));
   return p ? getComputedStyle(p).opacity : 'missing';

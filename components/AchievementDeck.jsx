@@ -14,11 +14,12 @@ import SectionLabel from '@/components/SectionLabel';
 import { Stagger, StaggerItem } from '@/components/Stagger';
 import TiltCard from '@/components/TiltCard';
 
-// The record deck.
+// The achievements deck.
 //
-// One loose stack of cards floating on the paper. Pick it up and flick up or down: the card in
-// front tips back and dims into the deck while the next one rises out of the stack. Scrolling
-// advances the same deck a card at a time, so it works for someone who never touches the mouse.
+// One loose stack of cards floating on the paper, running sideways. Pick it up and flick left or
+// right, or turn the wheel: the card in front tips away and dims into the deck while the next one
+// slides in from the right. Scrolling advances the same deck a card at a time, so it works for
+// someone who never touches the mouse.
 //
 // The cards sit in real perspective. Each one carries its own depth, a slight hand-placed tilt
 // and a soft shadow, so the stack reads as paper rather than as a flat carousel. Only the front
@@ -35,43 +36,44 @@ function yearOf(item) {
   return fromLine ? Number(fromLine[0]) : null;
 }
 
-// Where a card sits when it is `depth` places behind the front of the deck.
-function seatFor(depth) {
+// Where a card sits when it is `depth` places behind the front of the deck. The deck runs
+// horizontally: cards wait to the right of the front one and travel leftwards as they are used.
+function seatFor(depth, compact) {
   if (depth === 0) {
     return { x: 0, y: 0, z: 0, rotate: 0, rotateY: 0, scale: 1, opacity: 1 };
   }
   if (depth > VISIBLE_DEPTH) {
     // Out of sight: parked deep behind the deck. A card leaving the front animates here, which
-    // is what makes the outgoing card read as tipping back and dimming rather than fading out.
-    return { x: 0, y: -26, z: -520, rotate: -7, rotateY: 0, scale: 0.9, opacity: 0 };
+    // is what makes the outgoing card read as tipping away and dimming rather than fading out.
+    return { x: -120, y: -14, z: -520, rotate: -8, rotateY: 0, scale: 0.9, opacity: 0 };
   }
-  const side = depth % 2 === 0 ? -1 : 1;
+  const step = compact ? 16 : 30;
   return {
-    x: side * depth * 3,
-    y: depth * 26,
+    x: depth * step,
+    y: depth * 4,
     z: -depth * 70,
-    rotate: side * (1.4 + depth * 0.6),
-    rotateY: side * -2.2,
+    rotate: depth * 1.1,
+    rotateY: -depth * 2,
     scale: 1 - depth * 0.01,
     opacity: 1 - depth * 0.1,
   };
 }
 
-// The card that has just left the front: it lifts, tips back and dims over the deck rather than
-// dissolving where it stood. It then parks out of sight behind the stack.
-const LEAVING_SEAT = { x: 0, y: -48, z: 20, rotate: -9, rotateX: 14, scale: 1.02, opacity: 0 };
+// The card that has just left the front: it slides away to the left, tips and dims over the deck
+// rather than dissolving where it stood. It then parks out of sight behind the stack.
+const LEAVING_SEAT = { x: -96, y: -10, z: 20, rotate: -9, rotateY: -10, scale: 1.02, opacity: 0 };
 
 const DECK_TRANSITION = { type: 'spring', stiffness: 250, damping: 26, mass: 1 };
 
 function DeckCard({ card, depth, isFront, departed, compact, pull }) {
-  const seat = departed ? LEAVING_SEAT : seatFor(depth);
+  const seat = departed ? LEAVING_SEAT : seatFor(depth, compact);
   const width = compact ? 252 : 322;
   const height = compact ? 336 : 386;
 
-  // While a card is being dragged, the front card leans into the gesture and the card behind
-  // lifts a little, so the deck feels picked up rather than clicked.
-  const lean = useTransform(pull, [-1, 0, 1], [5, 0, -3]);
-  const lift = useTransform(pull, (value) => (depth === 1 ? -Math.abs(value) * 12 : 0));
+  // While a card is being dragged, the front card turns into the gesture and the card behind
+  // slides a little towards it, so the deck feels picked up rather than clicked.
+  const lean = useTransform(pull, [-1, 0, 1], [-7, 0, 7]);
+  const slide = useTransform(pull, (value) => (depth === 1 ? -Math.abs(value) * 14 : 0));
 
   return (
     <motion.div
@@ -92,20 +94,20 @@ function DeckCard({ card, depth, isFront, departed, compact, pull }) {
       }
       aria-hidden={depth === 0 ? undefined : true}
     >
-      <motion.div className="h-full w-full" style={{ y: lift, transformStyle: 'preserve-3d' }}>
+      <motion.div className="h-full w-full" style={{ x: slide, transformStyle: 'preserve-3d' }}>
         <motion.div
           className="h-full w-full"
-          style={{ rotateX: isFront ? lean : 0, transformStyle: 'preserve-3d' }}
-          drag={isFront && !compact ? 'y' : false}
+          style={{ rotateY: isFront ? lean : 0, transformStyle: 'preserve-3d' }}
+          drag={isFront ? 'x' : false}
           dragElastic={0.32}
-          dragConstraints={{ top: 0, bottom: 0 }}
+          dragConstraints={{ left: 0, right: 0 }}
           dragSnapToOrigin
-          onDrag={(event, info) => pull.set(Math.max(-1, Math.min(1, info.offset.y / 110)))}
+          onDrag={(event, info) => pull.set(Math.max(-1, Math.min(1, info.offset.x / 110)))}
           onDragEnd={(event, info) => {
             pull.set(0);
-            const flick = info.offset.y < -58 || info.velocity.y < -420;
-            const back = info.offset.y > 58 || info.velocity.y > 420;
-            if (flick) card.onStep(1);
+            const forward = info.offset.x < -58 || info.velocity.x < -420;
+            const back = info.offset.x > 58 || info.velocity.x > 420;
+            if (forward) card.onStep(1);
             else if (back) card.onStep(-1);
           }}
         >
@@ -200,7 +202,7 @@ function StaticGroups({ groups }) {
   );
 }
 
-export default function RecordDeck({ groups }) {
+export default function AchievementDeck({ groups }) {
   const reduce = useReducedMotion();
   const sectionRef = useRef(null);
   const [compact, setCompact] = useState(false);
@@ -271,7 +273,7 @@ export default function RecordDeck({ groups }) {
         <div className="mx-auto flex h-full w-full max-w-content flex-col justify-center px-5 sm:px-8">
           <div className="flex items-baseline justify-between gap-4 border-b border-ink/[0.08] pb-3">
             <p className="label">
-              <span className="text-accent">.</span>the record
+              <span className="text-accent">.</span>achievements
             </p>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
               {front && front.year ? <span className="text-ink">{front.year}</span> : null}
@@ -284,12 +286,12 @@ export default function RecordDeck({ groups }) {
             className="relative mx-auto mt-2 w-full outline-none focus-visible:ring-1 focus-visible:ring-accent/40"
             tabIndex={0}
             role="group"
-            aria-label="The record. One card at a time: drag, scroll, or use the arrow keys."
+            aria-label="Achievements. One card at a time: drag, scroll, or use the arrow keys."
             onKeyDown={(event) => {
-              if (event.key === 'ArrowDown' || event.key === 'PageDown') {
+              if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'PageDown') {
                 event.preventDefault();
                 step(1);
-              } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+              } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp' || event.key === 'PageUp') {
                 event.preventDefault();
                 step(-1);
               }
@@ -300,7 +302,15 @@ export default function RecordDeck({ groups }) {
               perspectiveOrigin: '50% 50%',
             }}
           >
-            <div className="absolute inset-0" style={{ transformStyle: 'preserve-3d' }}>
+            <div
+              className="absolute inset-0"
+              style={{
+                transformStyle: 'preserve-3d',
+                // The stack waits to the right of the front card, so the group is nudged left to
+                // sit optically centred on the page.
+                transform: compact ? 'translateX(-26px)' : 'translateX(-48px)',
+              }}
+            >
               {cards.map((card, cardIndex) => {
                 const depth = (cardIndex - index + total) % total;
                 return (
