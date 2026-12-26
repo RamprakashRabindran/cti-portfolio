@@ -19,13 +19,13 @@ why: Hackers may exploit this weakness to secretly access iPhones, steal
   owner's knowledge.
 mitre_attack:
   applicable: true
-  content: ""
+  content: T1203 Exploitation for Client Execution (suggested mapping)
 affected_versions:
   applicable: true
-  content: ""
+  content: iOS 27.3
 fixed_versions:
   applicable: true
-  content: ""
+  content: iOS 27.3.1 (released December 21, 2026)
 iocs:
   applicable: false
 placeholder: false
