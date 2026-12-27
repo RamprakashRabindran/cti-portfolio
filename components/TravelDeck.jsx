@@ -47,7 +47,9 @@ function TripCard({ trip, index, progress, total, onNext }) {
   const scale = useTransform(offset, (value) => clamp(1 - Math.abs(value) * 0.026, 0.88, 1));
   const rotate = useTransform(offset, (value) => (value < 0 ? value * 4 : value * 0.7));
   const rotateX = useTransform(offset, (value) => clamp(value * -2.5, -9, 9));
-  const opacity = useTransform(offset, (value) => (value < 0 ? clamp(1 + value * 1.15, 0, 1) : 1));
+  const opacity = useTransform(offset, (value) =>
+    value < 0 ? clamp(1 + value * 1.15, 0, 1) : clamp(1 - value * 1.6, 0, 1)
+  );
   const contentOpacity = useTransform(offset, (value) =>
     value < 0 ? clamp(1 + value * 2.6, 0, 1) : 1
   );
@@ -57,7 +59,7 @@ function TripCard({ trip, index, progress, total, onNext }) {
   return (
     <motion.article
       style={{ x, y, scale, rotate, rotateX, opacity, zIndex, transformPerspective: 1200 }}
-      className="absolute inset-x-0 top-0 flex h-full flex-col overflow-hidden border border-ink/[0.1] bg-white shadow-[0_24px_60px_-40px_rgba(17,17,17,0.45)]"
+      className="absolute inset-x-0 top-0 flex h-full flex-col"
     >
       <motion.div
         style={{ opacity: contentOpacity }}
@@ -66,11 +68,8 @@ function TripCard({ trip, index, progress, total, onNext }) {
         className="flex h-full min-h-0 flex-col"
       >
       <div className="relative">
-        <TripCover trip={trip} />
+        <TripCover trip={trip} label={`${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`} />
         <TripPhotos trip={trip} />
-        <span className="absolute right-3 top-3 border border-ink/15 bg-white/90 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-ink/45">
-          {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-        </span>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
@@ -132,9 +131,9 @@ function StaticTrip({ trip }) {
         <article
           onPointerDown={tap.onPointerDown}
           onClick={tap.onClick}
-          className="flex flex-col border border-ink/[0.1] bg-white"
+          className="flex flex-col"
         >
-          <TripCover trip={trip} className="h-[300px] sm:h-[340px]" />
+          <TripCover trip={trip} className="h-[clamp(300px,42vh,430px)]" />
           <TripPhotos trip={trip} />
           <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{trip.date}</p>
@@ -161,13 +160,14 @@ function StaticTrip({ trip }) {
 // A travel picture shown whole. His photos come off a phone, mostly 3:4 or taller, so the frame
 // is a portrait one and the photo sits inside it uncropped on a white ground. Nothing is cut off
 // and there is no grey band to look at, because the ground is the card itself.
-function TripCover({ trip, className = 'h-[min(46vh,420px)]' }) {
+function TripCover({ trip, label = '', className = 'h-[clamp(300px,46vh,480px)]' }) {
   const { open } = useLightbox();
   if (!trip.imageSrc) {
     return <MediaFrame label="Picture" ratio="aspect-[3/4]" />;
   }
   return (
-    <div className={`flex w-full items-center justify-center bg-white ${className}`}>
+    <div className={`flex w-full items-center justify-center ${className}`}>
+      <div className="relative flex h-full items-center justify-center">
       <button
         type="button"
         aria-label={`Open the ${trip.place} picture full size`}
@@ -178,16 +178,22 @@ function TripCover({ trip, className = 'h-[min(46vh,420px)]' }) {
             caption: `${trip.place}${trip.country ? `, ${trip.country}` : ''}`,
           })
         }
-        className="flex h-full w-full cursor-zoom-in items-center justify-center"
+        className="flex h-full cursor-zoom-in items-center justify-center"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={trip.imageSrc}
           alt=""
           loading="lazy"
-          className="max-h-full w-auto max-w-full object-contain"
+          className="h-full w-auto max-w-full object-contain shadow-[0_26px_55px_-26px_rgba(17,17,17,0.45)]"
         />
       </button>
+      {label ? (
+        <span className="pointer-events-none absolute right-2 top-2 border border-ink/10 bg-white/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink/50">
+          {label}
+        </span>
+      ) : null}
+      </div>
     </div>
   );
 }
@@ -199,7 +205,7 @@ function TripPhotos({ trip }) {
   if (!trip.photos || trip.photos.length === 0) return null;
   const images = tripImages(trip);
   return (
-    <div className="grid grid-cols-3 gap-1.5 bg-white px-1.5 pb-1.5">
+    <div className="grid grid-cols-3 gap-1.5 pt-1.5">
       {trip.photos.map((photo, index) => (
         <button
           key={`${photo.src}-${index}`}
@@ -212,10 +218,15 @@ function TripPhotos({ trip }) {
               caption: `${trip.place}${trip.country ? `, ${trip.country}` : ''}`,
             })
           }
-          className="flex aspect-square cursor-zoom-in items-center justify-center bg-ink/[0.03]"
+          className="flex aspect-square cursor-zoom-in items-center justify-center"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo.src} alt="" loading="lazy" className="max-h-full w-auto max-w-full object-contain" />
+          <img
+            src={photo.src}
+            alt=""
+            loading="lazy"
+            className="max-h-full w-auto max-w-full object-contain shadow-[0_18px_36px_-20px_rgba(17,17,17,0.4)]"
+          />
         </button>
       ))}
     </div>
@@ -254,7 +265,7 @@ export default function TravelDeck({ trips }) {
         <div className="mx-auto flex h-full w-full max-w-content items-center px-5 sm:px-8">
           <div className="flex w-full items-center gap-10">
             <motion.div
-              className="relative mx-auto h-[clamp(390px,58vh,540px)] w-full max-w-[640px] cursor-grab active:cursor-grabbing"
+              className="relative mx-auto h-[clamp(440px,72vh,680px)] w-full max-w-[640px] cursor-grab active:cursor-grabbing"
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.14}

@@ -57,10 +57,6 @@ export default function AboutPage() {
       </div>
 
       <div className="mt-20 border-t border-ink/[0.08] pt-10">
-        <p className="max-w-xl text-[13px] leading-relaxed text-muted">
-          Every card here is a CMS entry: title, one line, and a picture you upload. Add as many as you want, in any
-          order.
-        </p>
         <Link
           href="/projects"
           className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-1 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
