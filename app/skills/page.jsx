@@ -92,15 +92,9 @@ export default function SkillsPage() {
         </div>
 
         <p className="mt-8 max-w-xl text-[12px] leading-relaxed text-muted">
-          Every line above was read off the certificate itself: name, issuer and the completion date printed on it.
           The Cisco courses were delivered through Curtin University.
         </p>
       </section>
-
-      <p className="mt-14 max-w-xl text-[11px] leading-relaxed text-muted">
-        Tool marks come from Simple Icons (CC0). Every logo can be swapped or uploaded from the CMS, and the order of
-        this page is the order of the list in the CMS.
-      </p>
     </div>
   );
 }
